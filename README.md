@@ -111,4 +111,66 @@ Generated files are excluded from version control.
 
 The included sample demonstrates a migration that adds a `city` column and deletes an attendee.
 
-The forward migration succeeds, but the rollback does not restore the deleted
+The forward migration succeeds, but the rollback does not restore the deleted record.
+
+| Result | Outcome |
+|---|---|
+| Forward migration | Successful |
+| Rollback execution | Successful |
+| Exact rollback restoration | Failed |
+| Data integrity invariants | Failed |
+| Release readiness | Not approved |
+
+This demonstrates how a migration can execute successfully while still being unsafe to release.
+
+The sample intentionally produces a negative release-readiness result to demonstrate the application's ability to detect data loss.
+
+## Automated Testing
+
+The project was implemented and verified through four progressive stages:
+
+| Stage | Focus | Tests |
+|---|---|---:|
+| 1 | Snapshot a local database and define invariants | 5 |
+| 2 | Apply migrations only to the disposable copy | 5 |
+| 3 | Exercise rollback and detect data loss | 5 |
+| 4 | Export evidence for an explicit release decision | 5 |
+| **Total** | | **20** |
+
+Run the complete strict test suite from the project workspace:
+
+```powershell
+python "..\ai-engineering-from-scratch\scripts\project_test.py" database-migration-rehearsal --path . --strict
+```
+
+**Verification result: 20/20 tests passed.**
+
+## Safety Considerations and Limitations
+
+- The original SQLite database is never opened in writable mode by the rehearsal workflow.
+- Migration scripts execute against disposable in-memory copies.
+- Rollback SQL must be explicitly supplied; the application does not invent rollback operations.
+- A successful rollback script does not necessarily mean the original database state was restored.
+- Release readiness is evidence for human review, not automatic deployment approval.
+- The two-second SQL progress deadline does not bound all backup or hashing operations.
+- Large databases may consume substantial memory during rehearsal.
+
+## Screenshots
+
+### Migration Review Report – Part 1
+
+![Migration Review Report - Part 1](screenshots/migration-review-1.PNG)
+
+### Migration Review Report – Part 2
+
+![Migration Review Report - Part 2](screenshots/migration-review-2.PNG)
+
+## Project Objective
+
+The objective of this project is to demonstrate practical Python engineering concepts involving database integrity, SQL execution controls, schema comparison, rollback verification, structured evidence generation, and release-readiness assessment.
+
+---
+
+**Developed as part of AI Engineering From Scratch.**
+
+**Repository:** [Database Migration Rehearsal](https://github.com/ShrutikaK05/Database-Migration-Rehearsal)
