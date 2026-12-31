@@ -158,3 +158,11 @@ The objective of this project is to demonstrate practical Python engineering con
 **Developed as part of AI Engineering From Scratch.**
 
 **Repository:** https://github.com/ShrutikaK05/Database-Migration-Rehearsal
+
+## Screenshots
+
+### Migration Review Report – Part 1
+![Migration Review Report - Part 1](screenshots/migration-review-1.PNG)
+
+### Migration Review Report – Part 2
+![Migration Review Report - Part 2](screenshots/migration-review-2.PNG)
